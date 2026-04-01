@@ -1,0 +1,121 @@
+---
+# -- OpenShift dynamic console plugin: Deployment, Service, TLS, ConsolePlugin, and optional post-install Job to patch the cluster console.
+plugin:
+  # -- Resource name for ConsolePlugin, Deployment, Service, and ConfigMap (Kubernetes name, max 63 characters).
+  name: oadp-console-plugin
+
+  # -- Display name for the plugin in the OpenShift console UI.
+  description: "Backup / Restore"
+
+  # -- Container image for the plugin (nginx serving static assets). Required; chart templates use `required` if empty.
+  # @default -- ""
+  image: ""
+
+  # -- Image pull policy. Prefer Always when using a moving tag (e.g. :latest); IfNotPresent can leave stale or wrong-arch layers on nodes.
+  # @default -- Always
+  imagePullPolicy: Always
+
+  # -- References to Secrets in the release namespace for pulling the plugin image (standard `imagePullSecrets` pod field).
+  # @default -- []
+  imagePullSecrets: []
+
+  # -- Number of replicas for the plugin Deployment.
+  # @default -- 2
+  replicas: 2
+
+  # -- Container port and Service port (HTTPS); must match nginx listen in the chart ConfigMap.
+  # @default -- 9443
+  port: 9443
+
+  # -- Master switch: when true, pod and container `securityContext` blocks from values are applied (omit `enabled` keys from rendered YAML).
+  # @default -- true
+  securityContext:
+    enabled: true
+
+  # -- Pod-level securityContext for the plugin Deployment (applied only if `plugin.securityContext.enabled` is true).
+  podSecurityContext:
+    # @default -- true
+    enabled: true
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- Container-level securityContext for the plugin container (applied only if `plugin.securityContext.enabled` is true).
+  containerSecurityContext:
+    # @default -- true
+    enabled: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+
+  # -- CPU/memory requests (and optional limits) for the plugin container.
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+
+  # -- Backend `basePath` on the Service for the ConsolePlugin spec (usually `/`).
+  # @default -- /
+  basePath: /
+
+  # -- TLS Secret name mounted at `/var/cert`. If empty, the Service is annotated with `service.beta.openshift.io/serving-cert-secret-name` and the default name `<plugin.name>-cert` is used.
+  # @default -- ""
+  certificateSecretName: ""
+
+  # -- ServiceAccount for the plugin Deployment.
+  serviceAccount:
+    # -- Create a dedicated ServiceAccount; if false, use `name` or cluster default.
+    # @default -- true
+    create: true
+    # -- Annotations on the ServiceAccount (e.g. IAM or identity integrations).
+    # @default -- {}
+    annotations: {}
+    # -- Explicit ServiceAccount name when not creating one, or to override the default name when creating.
+    # @default -- ""
+    name: ""
+
+  # -- ServiceAccount used by the optional `patchConsoles` Job (needs permission to patch `consoles.operator.openshift.io/cluster`).
+  patcherServiceAccount:
+    # -- Create the patcher ServiceAccount (only relevant when `jobs.patchConsoles.enabled` is true).
+    # @default -- true
+    create: true
+    # -- Annotations on the patcher ServiceAccount.
+    # @default -- {}
+    annotations: {}
+    # -- Override patcher ServiceAccount name when not creating, or when creating with a custom name.
+    # @default -- ""
+    name: ""
+
+  # -- Helm hooks and one-off Jobs related to the plugin.
+  jobs:
+    patchConsoles:
+      # -- Run a post-install/post-upgrade Job that merges this plugin into `spec.plugins` on `consoles.operator.openshift.io cluster`. Disable if you manage console plugins elsewhere.
+      # @default -- true
+      enabled: true
+
+      # -- Image for the patch Job (`oc` + `jq`). Pin to a digest in restricted or air-gapped clusters.
+      image: "registry.redhat.io/openshift4/ose-tools-rhel9@sha256:ee65b244fc94d5765514c604dc0a288517dcdce68de65128d047622b6b30a618"
+
+      # -- Pod-level securityContext for the patch Job (applied only if `plugin.securityContext.enabled` and this `enabled` are true).
+      podSecurityContext:
+        # @default -- true
+        enabled: true
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+
+      # -- Container-level securityContext for the patch Job container.
+      containerSecurityContext:
+        # @default -- true
+        enabled: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+
+      # -- Resources for the patch Job container.
+      resources:
+        requests:
+          cpu: 10m
+          memory: 50Mi

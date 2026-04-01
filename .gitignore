@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Webpack / production build (reproducible via npm run build)
+dist/
+
+# Logs and debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Caches
+.eslintcache
+*.tsbuildinfo
+.turbo/
+.cache/
+
+# Yarn (Berry)
+.yarn/cache
+.yarn/install-state.gz
+.yarn/unplugged
+.yarn/build-state.yml
+.pnp.*
+
+# IDE (optional local settings; uncomment if your team does not share IDE config)
+# .idea/
+# *.iml
+# .vscode/*
+# !.vscode/extensions.json
+
+# Helm chart packages (if you helm package into the repo directory)
+charts/**/*.tgz
+
+docs/*

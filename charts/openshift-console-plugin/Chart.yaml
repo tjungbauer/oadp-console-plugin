@@ -1,0 +1,26 @@
+apiVersion: v2
+name: openshift-console-plugin
+description: Helm chart for OpenShift console dynamic plugins (from console-plugin-template)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+icon: https://raw.githubusercontent.com/tjungbauer/oadp-console-plugin/main/images/icon/donut-chart.png
+home: https://github.com/tjungbauer/oadp-console-plugin
+sources:
+  - https://github.com/tjungbauer/oadp-console-plugin
+keywords:
+  - openshift
+  - console
+  - plugin
+  - dynamic-plugin
+  - oadp
+maintainers:
+  - name: tjungbauer
+    email: dev@stdin.at
+    url: https://blog.stderr.at/
+annotations:
+  artifacthub.io/category: integration-delivery
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/changes: |
+    - kind: added
+      description: (1.0.0) initial release

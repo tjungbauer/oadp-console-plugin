@@ -1,0 +1,9 @@
+# Example overrides for Helm. Copy and set plugin.image to a registry your cluster can pull.
+plugin:
+  image: image-registry.openshift-image-registry.svc:5000/openshift/oadp-console-plugin:latest
+  imagePullPolicy: Always
+  replicas: 2
+  # Set to false if you enable the plugin manually in the console operator instead.
+  jobs:
+    patchConsoles:
+      enabled: true

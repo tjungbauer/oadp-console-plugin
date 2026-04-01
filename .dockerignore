@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+charts
+images
+docs
+deploy
+*.md
+.env
+.DS_Store
+coverage

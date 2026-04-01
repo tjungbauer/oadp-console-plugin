@@ -1,0 +1,61 @@
+{{ template "doc.header" . }}
+
+This Helm chart deploys an **OpenShift dynamic console plugin** as a **Deployment** and **Service** 
+(TLS via OpenShift serving certificate or an existing Secret), registers a **`ConsolePlugin`** resource, and optionally 
+runs a **post-install / post-upgrade Job** that patches **`consoles.operator.openshift.io cluster`** to append the plugin name to **`spec.plugins`**.
+
+It is tailored for the **OADP console plugin** (Velero / backup–restore UI) in the parent repository but can be reused for other plugins by overriding **`plugin.name`**, **`plugin.description`**, and **`plugin.image`**.
+
+**Prerequisites:** OpenShift with the console operator and dynamic plugins enabled; a container image your cluster can pull 
+(see the repository **README** for build and registry notes). The plugin does **not** install Velero or OADP.
+
+**Resources created (typical):** `Deployment`, `Service`, `ConfigMap` (nginx config), `ConsolePlugin`, ServiceAccounts, 
+RBAC for the optional console-patch Job, and (when enabled) the Helm hook **`Job`**.
+
+{{ template "doc.deps" . }}
+
+The chart works with direct **`helm install` / `helm upgrade`** or with a GitOps controller (Argo CD, Flux). 
+Point your Application or HelmRelease at this chart and supply **`plugin.image`** (and any other overrides) via values.
+
+{{ template "doc.maintainer_and_sources" . }}
+
+{{ template "doc.values" . }}
+
+## Example values — typical install (internal registry)
+
+```yaml
+---
+plugin:
+  image: image-registry.openshift-image-registry.svc:5000/openshift/oadp-console-plugin:latest
+  imagePullPolicy: Always
+  replicas: 2
+  jobs:
+    patchConsoles:
+      enabled: true
+```
+
+## Example values — disable automatic console patch
+
+Use this if you add the plugin to **`spec.plugins`** yourself (or manage the console operator declaratively elsewhere).
+
+```yaml
+---
+plugin:
+  image: quay.io/example/oadp-console-plugin:1.0.0
+  imagePullPolicy: IfNotPresent
+  jobs:
+    patchConsoles:
+      enabled: false
+```
+
+## Example values — private registry pull secret
+
+```yaml
+---
+plugin:
+  image: quay.io/myorg/oadp-console-plugin:1.0.0
+  imagePullSecrets:
+    - name: quay-pull-secret
+```
+
+{{ template "doc.footer" . }}

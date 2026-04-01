@@ -1,0 +1,516 @@
+/*
+ * Overview panels: borders + text use PatternFly global tokens so light/dark console themes work.
+ * Do not hardcode #fff on headings — it disappears on light backgrounds.
+ */
+/* Visually hidden (backup if console theme omits pf-v6-screen-reader rules) */
+.oadp-console-plugin__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.oadp-console-plugin__page {
+  --oadp-diagram-radius: 16px;
+  --oadp-diagram-border: 1px solid var(--pf-v5-global--BorderColor--100);
+  /* Theme-aware primary text (dark in light mode, light in dark mode) */
+  --oadp-console-plugin-text: var(--pf-v5-global--Color--100);
+  /*
+   * OpenShift console (PF6) defines --pf-t--global--text--color--link--* on the host (e.g. #b9dafc in dark).
+   * Standalone / older contexts fall back to PatternFly v5 link tokens (~#1fa7f8).
+   */
+  --oadp-console-plugin-link-color: var(
+    --pf-t--global--text--color--link--default,
+    var(--pf-v5-global--link--Color)
+  );
+  --oadp-console-plugin-link-hover-color: var(
+    --pf-t--global--text--color--link--hover,
+    var(--pf-v5-global--link--Color--hover)
+  );
+}
+
+.oadp-console-plugin__page a {
+  color: var(--oadp-console-plugin-link-color);
+}
+
+.oadp-console-plugin__page a:hover {
+  color: var(--oadp-console-plugin-link-hover-color);
+}
+
+.oadp-console-plugin__page a:visited {
+  color: var(--oadp-console-plugin-link-color);
+}
+
+.oadp-console-plugin__self-service-tab-info {
+  margin-bottom: var(--pf-v5-global--spacer--md);
+}
+
+/*
+ * RBAC alerts use `isInline`; margins on the Alert root often collapse or don’t separate the next block.
+ * Stack them in a flex column and reserve space below the whole group before KPIs / charts.
+ */
+.oadp-console-plugin__overview-rbac-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-v5-global--spacer--md);
+  margin-bottom: var(--pf-v5-global--spacer--2xl);
+  width: 100%;
+}
+
+.oadp-console-plugin__overview-rbac-alerts:empty {
+  display: none;
+  margin-bottom: 0;
+}
+
+.oadp-console-plugin__overview-rbac-alerts .oadp-console-plugin__rbac-hint {
+  margin-bottom: 0;
+}
+
+.oadp-console-plugin__overview-self-service-section-heading {
+  font-size: var(--pf-v5-global--FontSize--lg) !important;
+  font-weight: var(--pf-v5-global--FontWeight--semi-bold) !important;
+  line-height: var(--pf-v5-global--LineHeight--md) !important;
+  margin: 0 0 var(--pf-v5-global--spacer--md) !important;
+}
+
+.oadp-console-plugin__page .oadp-console-plugin__overview-self-service-section-heading {
+  color: var(--oadp-console-plugin-text) !important;
+}
+
+.oadp-console-plugin__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: var(--pf-v5-global--spacer--md);
+  align-items: stretch;
+  margin-bottom: var(--pf-v5-global--spacer--xl);
+}
+
+.oadp-console-plugin__summary-tile {
+  min-width: 10rem;
+}
+
+.oadp-console-plugin__summary-tile--kpi {
+  border: var(--oadp-diagram-border);
+  border-radius: var(--oadp-diagram-radius);
+  box-shadow: none;
+  background: transparent !important;
+  transition: border-color 0.15s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.oadp-console-plugin__summary-tile--kpi:hover {
+  border-color: var(--pf-v5-global--BorderColor--200);
+}
+
+.oadp-console-plugin__summary-tile--kpi.pf-v6-c-card > .pf-v6-c-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.oadp-console-plugin__kpi-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  gap: var(--pf-v5-global--spacer--sm);
+  min-height: 5.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared panel / KPI title typography */
+.oadp-console-plugin__box-heading {
+  font-size: 1rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+  text-align: left;
+  width: 100%;
+}
+
+.oadp-console-plugin__page .oadp-console-plugin__box-heading,
+.oadp-console-plugin__page .oadp-console-plugin__donut-title {
+  color: var(--oadp-console-plugin-text) !important;
+}
+
+.oadp-console-plugin__kpi-label.oadp-console-plugin__box-heading {
+  /* Same vertical band for multi-line titles (e.g. long KPI labels). */
+  min-height: calc(1.3em * 2);
+}
+
+.oadp-console-plugin__kpi-value {
+  margin: 0 !important;
+  font-size: var(--pf-v5-global--FontSize--2xl) !important;
+  font-weight: var(--pf-v5-global--FontWeight--bold) !important;
+  line-height: 1.7 !important;
+  color: var(--oadp-console-plugin-text) !important;
+}
+
+.oadp-console-plugin__kpi-meta {
+  font-size: var(--pf-v5-global--FontSize--sm);
+  line-height: var(--pf-v5-global--LineHeight--sm);
+  color: var(--pf-v5-global--Color--200);
+}
+
+.oadp-console-plugin__charts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-v5-global--spacer--lg);
+  margin-bottom: var(--pf-v5-global--spacer--lg);
+}
+
+/* Bordered chart / diagram container (matches monitoring-style cards). */
+.oadp-console-plugin__chart-card {
+  width: 100%;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  border: var(--oadp-diagram-border);
+  border-radius: var(--oadp-diagram-radius);
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.oadp-console-plugin__chart-card__header {
+  padding: var(--pf-v5-global--spacer--md) var(--pf-v5-global--spacer--lg);
+  border-bottom: var(--oadp-diagram-border);
+}
+
+/* Title uses .oadp-console-plugin__box-heading on the component */
+
+.oadp-console-plugin__chart-card__body {
+  padding: var(--pf-v5-global--spacer--lg);
+}
+
+.oadp-console-plugin__charts-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: var(--pf-v5-global--spacer--2xl);
+  width: 100%;
+}
+
+.oadp-console-plugin__charts-row .oadp-console-plugin__donut-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 18rem;
+  min-width: 18rem;
+}
+
+.oadp-console-plugin__charts-row .oadp-console-plugin__donut-title {
+  text-align: left;
+  width: 100%;
+  /* Extra space between outcome titles and donut + legend (console-style breathing room) */
+  margin-bottom: var(--pf-v5-global--spacer--xl);
+}
+
+.oadp-console-plugin__charts-row .pf-v5-c-flex,
+.oadp-console-plugin__charts-row .pf-v6-c-flex {
+  justify-content: flex-start;
+}
+
+.oadp-console-plugin__timeline-wrap {
+  margin-bottom: 0;
+}
+
+.oadp-console-plugin__timeline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pf-v5-global--spacer--lg);
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.oadp-console-plugin__timeline-heading {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.oadp-console-plugin__timeline-subtitle {
+  margin: var(--pf-v5-global--spacer--xs) 0 0;
+  font-size: var(--pf-v5-global--FontSize--sm);
+  line-height: var(--pf-v5-global--LineHeight--sm);
+  color: var(--pf-v5-global--Color--200);
+  max-width: 36rem;
+}
+
+.oadp-console-plugin__timeline-range-group {
+  flex: 0 0 12.5rem;
+  min-width: 12.5rem;
+}
+
+.oadp-console-plugin__timeline-series-filters {
+  margin-top: var(--pf-v5-global--spacer--md);
+  padding-top: var(--pf-v5-global--spacer--sm);
+  border-top: 1px solid var(--oadp-diagram-border, var(--pf-v5-global--BorderColor--100));
+}
+
+.oadp-console-plugin__page .oadp-console-plugin__timeline-series-label {
+  font-size: var(--pf-v5-global--FontSize--sm);
+  font-weight: 500;
+  color: var(--oadp-console-plugin-text);
+  margin-right: var(--pf-v5-global--spacer--sm);
+}
+
+.oadp-console-plugin__page .oadp-console-plugin__timeline-range-group.pf-v5-c-form__group .pf-v5-c-form__label,
+.oadp-console-plugin__page .oadp-console-plugin__timeline-range-group.pf-v6-c-form__group .pf-v6-c-form__label {
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--oadp-console-plugin-text) !important;
+}
+
+.oadp-console-plugin__line-chart-wrap {
+  width: 100%;
+}
+
+.oadp-console-plugin__line-chart-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.oadp-console-plugin__line-chart__tick {
+  fill: var(--pf-v5-global--Color--200);
+}
+
+.oadp-console-plugin__line-chart-legend {
+  margin-top: var(--pf-v5-global--spacer--md);
+  font-size: var(--pf-v5-global--FontSize--sm);
+  color: var(--pf-v5-global--Color--100);
+}
+
+.oadp-console-plugin__line-chart-legend-swatch {
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.oadp-console-plugin__line-chart-legend-label {
+  font-weight: var(--pf-v5-global--FontWeight--semi-bold);
+}
+
+.oadp-console-plugin__donut-block {
+  min-width: 18rem;
+}
+
+.oadp-console-plugin__donut-title {
+  margin-bottom: var(--pf-v5-global--spacer--sm);
+}
+
+/* Ring thickness matches JS for hit-testing (PhaseDonut donut click). */
+.oadp-console-plugin__donut {
+  --oadp-donut-ring: 26px;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--oadp-donut-ring)), #fff 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--oadp-donut-ring)), #fff 0);
+}
+
+.oadp-console-plugin__donut--interactive {
+  cursor: pointer;
+}
+
+.oadp-console-plugin__donut--interactive:focus-visible {
+  outline: 2px solid var(--pf-v5-global--active-color--100);
+  outline-offset: 2px;
+}
+
+.oadp-console-plugin__donut-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--pf-v5-global--FontSize--md);
+}
+
+.oadp-console-plugin__donut-legend-item {
+  margin-bottom: var(--pf-v5-global--spacer--xs);
+}
+
+.oadp-console-plugin__donut-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--sm);
+  margin: 0;
+  padding: var(--pf-v5-global--spacer--xs) var(--pf-v5-global--spacer--sm);
+  border: none;
+  border-radius: var(--pf-v5-global--BorderRadius--sm);
+  background: transparent;
+  font: inherit;
+  /* Strong contrast on white panels (light theme); PF Color--100 tracks dark/light mode */
+  color: var(--oadp-console-plugin-text);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.oadp-console-plugin__page .oadp-console-plugin__donut-legend-btn:hover:not(:disabled) {
+  color: var(--oadp-console-plugin-link-hover-color);
+}
+
+.oadp-console-plugin__donut-legend-text {
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+
+.oadp-console-plugin__donut-legend-btn:hover:not(:disabled) {
+  background: var(--pf-v5-global--BackgroundColor--200);
+}
+
+.oadp-console-plugin__donut-legend-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  color: var(--pf-v5-global--Color--200);
+}
+
+.oadp-console-plugin__donut-legend-btn:disabled .oadp-console-plugin__donut-legend-text {
+  text-decoration: none;
+}
+
+.oadp-console-plugin__donut-legend-btn--selected {
+  box-shadow: inset 0 0 0 2px var(--pf-v5-global--primary-color--100);
+  background: var(--pf-v5-global--BackgroundColor--light-200);
+}
+
+.oadp-console-plugin__donut-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--pf-v5-global--BorderColor--100);
+}
+
+/* List tab: PatternFly Toolbar (filter funnel + search), aligned with built-in console list pages */
+.oadp-console-plugin__list-toolbar {
+  --pf-v6-c-toolbar--BackgroundColor: transparent;
+  margin-bottom: var(--pf-v5-global--spacer--md);
+  padding-inline: 0;
+}
+
+.oadp-console-plugin__list-toolbar .pf-v6-c-toolbar__content {
+  padding-block: 0;
+}
+
+.oadp-console-plugin__list-toolbar-content {
+  flex-wrap: wrap;
+  row-gap: var(--pf-v5-global--spacer--sm);
+}
+
+.oadp-console-plugin__toolbar-search {
+  flex: 1 1 12rem;
+  min-width: min(100%, 12rem);
+  max-width: 24rem;
+}
+
+.oadp-console-plugin__table-wrap {
+  overflow-x: auto;
+}
+
+/* Download-request tables: URL column — link + copy, no code/clipboard “chip” background. */
+.oadp-console-plugin__download-url-cell {
+  max-width: 18rem;
+  vertical-align: middle;
+}
+
+.oadp-console-plugin__download-url-cell-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--xs);
+  max-width: 100%;
+}
+
+.oadp-console-plugin__download-url-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--xs);
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Match OpenShift / PatternFly link colour (unvisited + visited). Fallbacks if `.oadp-console-plugin__page` is not an ancestor. */
+.oadp-console-plugin__download-url-anchor:any-link {
+  color: var(
+    --oadp-console-plugin-link-color,
+    var(--pf-t--global--text--color--link--default, var(--pf-v5-global--link--Color))
+  );
+}
+
+.oadp-console-plugin__download-url-anchor:hover {
+  color: var(
+    --oadp-console-plugin-link-hover-color,
+    var(--pf-t--global--text--color--link--hover, var(--pf-v5-global--link--Color--hover))
+  );
+  text-decoration: underline;
+}
+
+.oadp-console-plugin__download-url-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 11rem;
+}
+
+.oadp-console-plugin__download-url-external-icon {
+  flex-shrink: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: currentColor;
+  fill: currentColor;
+}
+
+/* Expired: not an <a>; opens a warning popover on click + browser tooltip on hover */
+.oadp-console-plugin__download-url-expired-trigger.pf-v5-c-button.pf-m-link,
+.oadp-console-plugin__download-url-expired-trigger.pf-v6-c-button.pf-m-link {
+  color: var(--pf-v5-global--Color--200);
+  padding: 0;
+  font-weight: var(--pf-v5-global--FontWeight--normal);
+  text-decoration: none;
+}
+
+.oadp-console-plugin__download-url-expired-trigger.pf-v5-c-button.pf-m-link:hover,
+.oadp-console-plugin__download-url-expired-trigger.pf-v6-c-button.pf-m-link:hover {
+  color: var(--pf-v5-global--Color--100);
+}
+
+.oadp-console-plugin__download-url-expired-text {
+  text-decoration: line-through;
+}
+
+/* First column divider (OpenShift resource list style: Name separated from other columns) */
+.oadp-console-plugin__resource-table tr > .pf-v6-c-table__th:first-child,
+.oadp-console-plugin__resource-table tr > .pf-v6-c-table__td:first-child {
+  border-right: 1px solid var(--pf-v6-c-table--border--stroke--default, #a3a3a3);
+  padding-inline-end: var(--pf-v5-global--spacer--md);
+}
+
+/* PF5 table class fallback if the console loads an older table build */
+.oadp-console-plugin__resource-table tr > .pf-v5-c-table__th:first-child,
+.oadp-console-plugin__resource-table tr > .pf-v5-c-table__td:first-child {
+  border-right: 1px solid var(--pf-v5-global--BorderColor--100);
+  padding-inline-end: var(--pf-v5-global--spacer--md);
+}
