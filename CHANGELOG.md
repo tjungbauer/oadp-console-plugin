@@ -9,9 +9,20 @@ for the **npm / plugin-manifest** version in `package.json` (Helm `Chart.yaml` /
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-04-01
+
 ### Added
 
 - GitHub Actions: **Cosign** keyless signing of the pushed image (GitHub OIDC).
+
+### Changed
+
+- **Container image:** multi-stage Dockerfile now uses **UBI 10** for runtime (`ubi10/nginx-126`) instead of UBI 9 / `nginx-120`.
+- **OADP overview modularization:** the large overview page is split for maintainability while keeping the same exposed module path and default export:
+  - `useOadpOverviewPageModel` (`src/components/oadp-overview/page/`) — watches, RBAC, list state, sorting, and derived data.
+  - `OadpOverviewPageView` — presentation (KPIs, charts, tabs, tables).
+  - `OadpOverviewPage` remains the thin entry point re-exported for `./components/OadpOverviewPage` in the dynamic plugin manifest.
+  - Supporting UI, filters, timeline, and related pieces live under `src/components/oadp-overview/` with a barrel `index.ts`.
 
 ---
 

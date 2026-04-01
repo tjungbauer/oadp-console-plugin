@@ -1,6 +1,6 @@
 {
   "name": "oadp-console-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenShift console plugin for application Backup / Restore (Velero via OADP).",
   "private": true,
   "license": "Apache-2.0",
@@ -50,7 +50,7 @@
   },
   "consolePlugin": {
     "name": "oadp-console-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "displayName": "Backup / Restore",
     "description": "Create and inspect Velero Backups, Restores, and Schedules (OADP).",
     "exposedModules": {

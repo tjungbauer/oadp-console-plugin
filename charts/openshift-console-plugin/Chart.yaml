@@ -2,8 +2,8 @@ apiVersion: v2
 name: openshift-console-plugin
 description: Helm chart for OpenShift console dynamic plugins (from console-plugin-template)
 type: application
-version: 1.0.0
-appVersion: "1.0.0"
+version: 1.0.1
+appVersion: "1.0.1"
 icon: https://raw.githubusercontent.com/tjungbauer/oadp-console-plugin/main/images/icon/donut-chart.png
 home: https://github.com/tjungbauer/oadp-console-plugin
 sources:
@@ -22,5 +22,5 @@ annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
-    - kind: added
-      description: (1.0.0) initial release
+    - kind: changed
+      description: (1.0.1) UBI 10 container bases; OADP overview modularization; Cosign image signing in CI
