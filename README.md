@@ -1,5 +1,8 @@
 # OADP Console Plugin
 
+[![Version](https://img.shields.io/github/package-json/v/tjungbauer/oadp-console-plugin?label=version)](https://github.com/tjungbauer/oadp-console-plugin/blob/main/VERSION)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
 This console plugin for OpenShift summarizes **Velero** APIs that are usually installed by [OADP](https://github.com/openshift/oadp-operator): **Backup**, **Restore**, **Schedule**, **BackupStorageLocation**, **VolumeSnapshotLocation**, and related resources. While these resources are intended for OpenShift cluster administrators, the plugin can also surface **NonAdmin** resources for project administrators or editors. 
 
 The plugin is added to **Administrator → Administration → Backup / Restore** and provides the following:
